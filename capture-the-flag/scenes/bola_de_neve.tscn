@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://dki3ip347tj0"]
+
+[ext_resource type="PackedScene" uid="uid://b14e31d4qht2e" path="res://Blocos/bola_de_neve.blend" id="1_7016l"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_e8l4j"]
+radius = 0.2
+
+[node name="Node3D" type="RigidBody3D" unique_id=826629538]
+
+[node name="bola_de_neve" parent="." unique_id=1499314181 instance=ExtResource("1_7016l")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1519728971]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.14714575, 0)
+shape = SubResource("SphereShape3D_e8l4j")

@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://c5jpl5jnqncf8"]
+
+[ext_resource type="PackedScene" uid="uid://lkyxfro27b3x" path="res://Blocos/monte_de_neve.blend" id="1_m7o28"]
+[ext_resource type="Script" uid="uid://ds4i7ljn4i3r5" path="res://scripts/monteNeve.gd" id="2_cod17"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_e8l4j"]
+size = Vector3(3, 1, 3)
+
+[node name="monte_de_neve" unique_id=1790105975 instance=ExtResource("1_m7o28")]
+
+[node name="Area3D" type="Area3D" parent="." index="1" unique_id=735536041]
+script = ExtResource("2_cod17")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" index="0" unique_id=28417159]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.42631733, 0)
+shape = SubResource("BoxShape3D_e8l4j")

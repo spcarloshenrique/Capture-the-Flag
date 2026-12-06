@@ -1,0 +1,178 @@
+[gd_scene format=3 uid="uid://dwpfek7pf14ag"]
+
+[ext_resource type="Script" uid="uid://bvj0apdyw8u15" path="res://scripts/player.gd" id="1_4flbx"]
+[ext_resource type="PackedScene" uid="uid://divi7lq12k4in" path="res://Character/character.blend" id="2_onrkg"]
+[ext_resource type="PackedScene" uid="uid://dki3ip347tj0" path="res://scenes/bola_de_neve.tscn" id="2_qhqgy"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_dic6c"]
+radius = 0.7
+height = 3.5
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_onrkg"]
+animation = &"Idle"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_1jxqw"]
+animation = &"Idle_crouched"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_i3pqv"]
+animation = &"Jump"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_hqtel"]
+animation = &"Running"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_sweqy"]
+animation = &"Throw"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_2hs0m"]
+animation = &"Walking"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_dw050"]
+animation = &"Walking_crouched"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_1jxqw"]
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_onrkg"]
+advance_mode = 0
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_i3pqv"]
+advance_mode = 0
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_hqtel"]
+advance_mode = 0
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_sweqy"]
+advance_mode = 0
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_2hs0m"]
+advance_mode = 0
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_dw050"]
+advance_mode = 0
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_b26j0"]
+advance_mode = 0
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_n7ghd"]
+switch_mode = 2
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_nvl01"]
+advance_mode = 0
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_ivps1"]
+advance_mode = 0
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_urp6f"]
+advance_mode = 0
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_bwjto"]
+advance_mode = 0
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_606se"]
+advance_mode = 0
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_u1c27"]
+advance_mode = 0
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_op7ga"]
+advance_mode = 0
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_q13i1"]
+advance_mode = 0
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_pylmc"]
+advance_mode = 0
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_pbfsw"]
+advance_mode = 0
+
+[sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_onrkg"]
+states/Idle/node = SubResource("AnimationNodeAnimation_onrkg")
+states/Idle/position = Vector2(330, 35)
+states/Idle_crouched/node = SubResource("AnimationNodeAnimation_1jxqw")
+states/Idle_crouched/position = Vector2(183, 17)
+states/Jump/node = SubResource("AnimationNodeAnimation_i3pqv")
+states/Jump/position = Vector2(666, 35)
+states/Running/node = SubResource("AnimationNodeAnimation_hqtel")
+states/Running/position = Vector2(666, 164)
+states/Throw/node = SubResource("AnimationNodeAnimation_sweqy")
+states/Throw/position = Vector2(514, 216)
+states/Walking/node = SubResource("AnimationNodeAnimation_2hs0m")
+states/Walking/position = Vector2(330, 164)
+states/Walking_crouched/node = SubResource("AnimationNodeAnimation_dw050")
+states/Walking_crouched/position = Vector2(106, 164)
+transitions = ["Start", "Idle", SubResource("AnimationNodeStateMachineTransition_1jxqw"), "Idle", "Walking", SubResource("AnimationNodeStateMachineTransition_onrkg"), "Walking", "Idle", SubResource("AnimationNodeStateMachineTransition_i3pqv"), "Walking", "Running", SubResource("AnimationNodeStateMachineTransition_hqtel"), "Running", "Walking", SubResource("AnimationNodeStateMachineTransition_sweqy"), "Idle", "Jump", SubResource("AnimationNodeStateMachineTransition_2hs0m"), "Throw", "Idle", SubResource("AnimationNodeStateMachineTransition_dw050"), "Running", "Jump", SubResource("AnimationNodeStateMachineTransition_b26j0"), "Jump", "Idle", SubResource("AnimationNodeStateMachineTransition_n7ghd"), "Walking", "Throw", SubResource("AnimationNodeStateMachineTransition_nvl01"), "Walking", "Jump", SubResource("AnimationNodeStateMachineTransition_ivps1"), "Idle", "Running", SubResource("AnimationNodeStateMachineTransition_urp6f"), "Running", "Idle", SubResource("AnimationNodeStateMachineTransition_bwjto"), "Idle_crouched", "Idle", SubResource("AnimationNodeStateMachineTransition_606se"), "Idle", "Idle_crouched", SubResource("AnimationNodeStateMachineTransition_u1c27"), "Idle_crouched", "Walking_crouched", SubResource("AnimationNodeStateMachineTransition_op7ga"), "Walking_crouched", "Idle_crouched", SubResource("AnimationNodeStateMachineTransition_q13i1"), "Walking_crouched", "Walking", SubResource("AnimationNodeStateMachineTransition_pylmc"), "Walking", "Walking_crouched", SubResource("AnimationNodeStateMachineTransition_pbfsw")]
+
+[node name="Player" type="CharacterBody3D" unique_id=1984924083 groups=["player"]]
+script = ExtResource("1_4flbx")
+bola_scene = ExtResource("2_qhqgy")
+
+[node name="character" parent="." unique_id=982527902 instance=ExtResource("2_onrkg")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, 0)
+
+[node name="Skeleton3D" parent="character/Armature_003" parent_id_path=PackedInt32Array(982527902, 1751742969) index="0" unique_id=1149669291]
+bones/0/position = Vector3(2.837478, -1.8300099, -98.99935)
+bones/0/rotation = Quaternion(-0.68698394, -0.26680127, 0.24962655, 0.6281377)
+bones/1/rotation = Quaternion(0.057382375, 0.35994175, 0.9078275, -0.20736077)
+bones/2/position = Vector3(-2.299882e-06, 40.133335, -1.036378e-06)
+bones/2/rotation = Quaternion(-0.4518, 0.14971985, -0.08896913, 0.87495446)
+bones/3/position = Vector3(8.367775e-06, 19.706896, 1.1731032e-08)
+bones/3/rotation = Quaternion(0.4569679, -0.045441594, -0.11616532, 0.8806935)
+bones/4/position = Vector3(4.2618808e-08, 49.49825, 1.646056e-06)
+bones/4/rotation = Quaternion(0.42781132, -0.050735395, 0.0065629818, 0.9024192)
+bones/5/position = Vector3(1.2993811e-05, 20.684555, -1.19202355e-07)
+bones/6/rotation = Quaternion(-0.13746777, -0.27893978, 0.92480505, 0.21915972)
+bones/7/rotation = Quaternion(-0.24281456, 0.027964918, -0.025654165, 0.9693302)
+bones/8/position = Vector3(-4.0478103e-06, 19.746733, -5.3995745e-06)
+bones/8/rotation = Quaternion(0.6950666, 0.114239655, 0.2733812, 0.655053)
+bones/9/rotation = Quaternion(0.43345526, 0.07197977, -0.032511167, 0.89770734)
+bones/10/position = Vector3(-7.748605e-06, 20.553928, 4.768375e-07)
+bones/11/rotation = Quaternion(0.040136896, 0.03841345, -0.010627794, 0.998399)
+bones/12/rotation = Quaternion(0.09248218, 0.08049128, -0.015187804, 0.99233943)
+bones/13/rotation = Quaternion(0.09248217, 0.0804913, -0.015187815, 0.99233943)
+bones/14/position = Vector3(23.862925, 33.514885, -0.10100274)
+bones/14/rotation = Quaternion(-0.5632676, -0.43794572, 0.5712167, -0.40576443)
+bones/15/position = Vector3(-5.4215284e-06, 48.943, -1.6012018e-06)
+bones/15/rotation = Quaternion(0.4791373, -0.099724926, 0.05092306, 0.87056834)
+bones/16/position = Vector3(-1.6351064e-06, 28.12056, 2.399744e-05)
+bones/16/rotation = Quaternion(-0.03192333, 0.08125448, 0.4151044, 0.9055755)
+bones/17/position = Vector3(-1.19209275e-07, 62.14626, -9.161653e-06)
+bones/18/position = Vector3(3.8295984e-06, 38.952538, 1.1830628e-05)
+bones/18/rotation = Quaternion(-0.008721397, -0.010623853, 0.0015974315, 0.9999043)
+bones/19/position = Vector3(-7.748604e-07, 21.922451, -2.94258)
+bones/19/rotation = Quaternion(-0.060803313, 0.17743778, -0.0025870088, 0.9822485)
+bones/20/position = Vector3(1.6093254e-06, 69.49918, -9.32865)
+bones/21/position = Vector3(-23.862907, 33.514095, -0.041877568)
+bones/21/rotation = Quaternion(0.61210954, -0.3978897, 0.53354275, 0.4270104)
+bones/22/position = Vector3(-5.0930867e-06, 48.94302, -7.960542e-06)
+bones/22/rotation = Quaternion(0.45636815, 0.08537313, 0.18368244, 0.8664296)
+bones/23/position = Vector3(1.1560604e-05, 28.120014, -1.1912742e-05)
+bones/23/rotation = Quaternion(0.036364246, -0.017132876, -0.3616041, 0.9314648)
+bones/24/position = Vector3(-1.7285347e-06, 62.146755, 6.7511583e-06)
+
+[node name="BoneAttachment3D" type="BoneAttachment3D" parent="character/Armature_003/Skeleton3D" index="1" unique_id=501014943]
+transform = Transform3D(-0.34712294, -0.33644587, 0.8753911, 0.92560726, 0.027235309, 0.37750316, -0.15085085, 0.94130844, 0.30196306, -89.13141, -26.771322, -124.9521)
+bone_name = "mixamorig_RightHand"
+bone_idx = 24
+
+[node name="Mao" type="Marker3D" parent="character/Armature_003/Skeleton3D/BoneAttachment3D" unique_id=1995086205 groups=["player"]]
+unique_name_in_owner = true
+transform = Transform3D(38.861244, 14.200776, -91.03924, 39.193172, -91.968605, 2.384371, -83.388885, -36.607742, -41.305866, 13.348938, 17.435585, 8.206558)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=2049797929]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6097481, 0)
+shape = SubResource("CapsuleShape3D_dic6c")
+
+[node name="pivot" type="Node3D" parent="." unique_id=1303260324]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.7265015, -0.33106995)
+
+[node name="Camera3D" type="Camera3D" parent="pivot" unique_id=1030282161]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.274501e-09, 0.7683716, -1.2857971)
+
+[node name="AnimationTree" type="AnimationTree" parent="." unique_id=215667120]
+root_node = NodePath("../character")
+tree_root = SubResource("AnimationNodeStateMachine_onrkg")
+anim_player = NodePath("../character/AnimationPlayer")
+
+[editable path="character"]
